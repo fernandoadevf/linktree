@@ -45,6 +45,16 @@ const Linktree: React.FC = () => {
     window.open(url, '_blank');
   };
 
+  const renderIcon = (icon: React.ReactNode, color: string) => {
+    if (React.isValidElement(icon)) {
+      return React.cloneElement(icon, {
+        className: "w-5 h-5",
+        style: { color }
+      } as any);
+    }
+    return icon;
+  };
+
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-4">
       <div className="max-w-md w-full space-y-6 z-10">
@@ -91,10 +101,7 @@ const Linktree: React.FC = () => {
               <span className="flex items-center justify-between w-full px-6">
                 <span className="flex items-center space-x-3">
                   <div className="p-2 rounded-lg" style={{ backgroundColor: `${link.color}20` }}>
-                    {React.cloneElement(link.icon as React.ReactElement, { 
-                      className: "w-5 h-5",
-                      style: { color: link.color }
-                    })}
+                    {renderIcon(link.icon, link.color)}
                   </div>
                   <span className="font-medium">{link.title}</span>
                 </span>
